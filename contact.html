@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#008000">
+  <title>Contact – Platinum Dental Clinic</title>
+  <meta name="description" content="Contact Platinum Dental Clinic: call, WhatsApp or email. Branches in Kisumu and Nairobi.">
+  <meta name="keywords" content="Contact Platinum Dental, dentist contact Kisumu, dentist contact Nairobi, dental clinic Kenya WhatsApp">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <i class="fa fa-tooth"></i>
+    <span>Platinum Dental Clinic</span>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="team.html">Team</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="branches.html">Branches</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="right-actions">
+    <a class="top-cta" href="index.html#booking"><i class="fa-solid fa-calendar-check"></i> Book</a>
+    <button class="dark-toggle" type="button" data-dark-toggle><i class="fa-solid fa-moon"></i></button>
+    <div class="menu-btn" data-menu-btn><i class="fa-solid fa-bars"></i> Menu</div>
+  </div>
+</header>
+<main>
+
+<section class="reveal">
+  <h1 class="section-title" style="margin-top:6px">Contact</h1>
+  <p class="section-subtitle">We respond fast on WhatsApp. You can also call or email.</p>
+</section>
+
+<section class="reveal">
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="font-size:20px">Direct Contacts</h3>
+      <p><b>Email:</b> info@platinumdental.co.ke</p>
+      <p><b>Phone:</b> 0732 224624 / 0768 020319</p>
+      <p><b>Facebook:</b> Platinum Dental Clinic</p>
+      <p><b>Instagram:</b> @platinumdentalclinic</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+        <a class="btn primary" href="https://wa.me/254732224624" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="btn soft" href="tel:+254732224624"><i class="fa-solid fa-phone"></i> Call</a>
+        <a class="btn soft" href="mailto:info@platinumdental.co.ke"><i class="fa-solid fa-envelope"></i> Email</a>
+      </div>
+
+      <div class="notice">For medical emergencies, call immediately rather than emailing.</div>
+    </div>
+
+    <div class="form-wrap">
+      <h3 style="font-size:20px;margin-bottom:6px">Message Us</h3>
+      <p style="color:var(--muted);font-weight:600;margin-bottom:12px">
+        This form opens WhatsApp with your message ready to send.
+      </p>
+
+      <form id="contactForm">
+        <div class="form-grid">
+          <input name="name" placeholder="Your Name" required>
+          <input name="phone" placeholder="Phone (optional)">
+        </div>
+        <input name="subject" placeholder="Subject (e.g., Pain / Braces / Whitening)" required style="margin-top:12px">
+        <textarea name="message" placeholder="Write your message..." required></textarea>
+        <button class="btn primary full" type="submit"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+        <div class="notice">We usually respond during clinic hours (Mon–Sat, 8am–6pm).</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const f = document.getElementById('contactForm');
+    if(!f) return;
+    f.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const d = new FormData(f);
+      const msg =
+        "WEBSITE MESSAGE%0A%0A" +
+        "Name: " + encodeURIComponent((d.get('name')||'').toString().trim()) + "%0A" +
+        "Phone: " + encodeURIComponent((d.get('phone')||'').toString().trim() || '-') + "%0A" +
+        "Subject: " + encodeURIComponent((d.get('subject')||'').toString().trim()) + "%0A%0A" +
+        encodeURIComponent((d.get('message')||'').toString().trim());
+      window.open("https://wa.me/254732224624?text=" + msg, "_blank");
+    });
+  });
+</script>
+
+</main>
+<footer>
+  <div style="font-weight:900;font-size:18px">Platinum Dental Clinic</div>
+  <div class="fine">Kisumu (Mega City Mall) • Nairobi (Freedom Heights) • Email: info@platinumdental.co.ke</div>
+  <div class="fine">Call / WhatsApp: 0732 224624 • 0768 020319</div>
+  <div class="fine">© <span data-year></span> Platinum Dental Clinic. All rights reserved.</div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/254732224624" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="sticky-cta">
+  <a href="tel:+254732224624"><i class="fa-solid fa-phone"></i><br>Call</a>
+  <a href="https://wa.me/254732224624" target="_blank"><i class="fa-brands fa-whatsapp"></i><br>WhatsApp</a>
+  <a href="index.html#booking"><i class="fa-solid fa-calendar-check"></i><br>Book</a>
+</div>
+
+<!-- Lightbox (global) -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="close" title="Close"><i class="fa-solid fa-xmark"></i></div>
+  <img src="" alt="Expanded image">
+  <div class="hint">Tip: Press ESC to close</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
